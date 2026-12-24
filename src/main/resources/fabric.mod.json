@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "zombieclient",
+  "version": "${version}",
+  "name": "Zombie Client",
+  "description": "A clean HUD and utility client.",
+  "icon": "assets/zombieclient/textures/logo.png",
+  "environment": "*",
+  "entrypoints": { "main": ["com.zombieclient.net.ZombieNet"], "client": ["com.zombieclient.ZombieClient"] },
+  "mixins": [{ "config": "zombieclient.mixins.json", "environment": "client" }],
+  "depends": { "fabricloader": ">=0.18.1", "minecraft": "1.21.11", "java": ">=21", "fabric-api": "*" }
+}

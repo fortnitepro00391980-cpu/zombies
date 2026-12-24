@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "com.zombieclient.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["GameRendererMixin", "PlayerNameMixin", "GuiMixin", "ScreenEffectMixin", "BossBarMixin"],
+  "injectors": { "defaultRequire": 0 }
+}

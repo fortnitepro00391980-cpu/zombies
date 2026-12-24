@@ -10,6 +10,7 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.PlayerFaceRenderer;
 import net.minecraft.client.multiplayer.PlayerInfo;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.util.Mth;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.PrimedTnt;
@@ -114,6 +115,11 @@ public final class Hud {
                 if (e instanceof PrimedTnt tnt && (nearest == null || tnt.distanceTo(player) < nearest.distanceTo(player)))
                     nearest = tnt;
             if (nearest != null) line(g, mc, String.format("TNT %.1fs", nearest.getFuse() / 20.0));
+        }
+        if (Module.F3_LITE.enabled && !Module.STREAMER.enabled) {
+            var at = player.blockPosition();
+            line(g, mc, "Chunk " + (at.getX() >> 4) + " " + (at.getZ() >> 4));
+            line(g, mc, String.format("Yaw %.1f Pitch %.1f", Mth.wrapDegrees(player.getYRot()), player.getXRot()));
         }
         if (Module.PACKS.enabled) {
             var packs = new ArrayList<>(mc.getResourcePackRepository().getSelectedIds());

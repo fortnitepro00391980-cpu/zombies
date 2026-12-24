@@ -65,11 +65,25 @@ public enum Module {
     // Enhanced
     AMBIENT("Ambient Particles", "Floating sparks around you", "Enhanced", false),
     AURA("Aura", "Ring of particles around you", "Enhanced", false),
-    HAT("China Hat", "Particle hat (see it with F5)", "Enhanced", false),
+    HAT("China Hat", "Straw hat on your head (see it with F5)", "Enhanced", false),
     TRAILS("Trails", "Particles behind you as you move", "Enhanced", false),
     HIT_FX("Hit Effects", "Sparks when you hit something", "Enhanced", false),
     KILL_FX("Kill Effects", "Burst when your target dies", "Enhanced", false),
-    JUMP_FX("Jump and Land", "Dust puffs when you jump or land", "Enhanced", false);
+    JUMP_FX("Jump and Land", "Dust puffs when you jump or land", "Enhanced", false),
+
+    INVIS_ARMOR("Invisible Armor", "Hides worn armor (your screen only)", "Visual", false),
+    MY_LOGO("Logo On My Name", "Zombie logo next to your name", "Social", true),
+    NAMETAG("Nametags", "See your own name tag (F5)", "Social", true),
+    TAB_PING("Tab List Ping", "Shows ping numbers in the tab list", "HUD", false),
+    F3_LITE("Better F3", "Small panel with chunk and angles", "HUD", false),
+    SHULKER("Shulker Preview", "Lists everything inside a shulker", "HUD", false),
+    CHAT_TIME("Better Chat", "Times on server messages", "Social", false),
+    BORDERLESS("Borderless Fullscreen", "Fills the screen without a border", "Visual", false),
+    LOW_DETAIL("Lower Detail", "No shadows, blend or smooth lighting", "Performance", false),
+    SLOW_SWING("Swing Speed", "Slower arm swing (looks only)", "Visual", false),
+    STATIC_SKY("Static Sky", "Freezes the time of day you see", "PvP", false),
+    DEATH_FX("Death Animations", "Soul puffs when mobs die", "Enhanced", false),
+    BOOM_FX("Explosions", "Extra sparks when TNT blows up", "Enhanced", false);
 
     public final String title, description, category;
     public boolean enabled;

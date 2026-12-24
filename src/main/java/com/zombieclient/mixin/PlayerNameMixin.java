@@ -21,7 +21,10 @@ public class PlayerNameMixin {
         if (!self.level().isClientSide()) return;
         if ((Module.NICK.enabled || Module.STREAMER.enabled) && self == Minecraft.getInstance().player)
             cir.setReturnValue(Component.literal("Zombie"));
-        if (!Module.BADGES.enabled || !Badges.USERS.contains(self.getUUID())) return;
+        boolean mine = self == Minecraft.getInstance().player && Module.MY_LOGO.enabled;
+        boolean other = self != Minecraft.getInstance().player && Module.BADGES.enabled
+                && Badges.USERS.contains(self.getUUID());
+        if (!mine && !other) return;
         Component icon = Component.literal("\uE000").withStyle(Style.EMPTY.withColor(0xFFFFFF)
                 .withFont(new FontDescription.Resource(Identifier.fromNamespaceAndPath("zombieclient", "logo"))));
         cir.setReturnValue(Component.empty().append(icon).append(" ").append(cir.getReturnValue()));

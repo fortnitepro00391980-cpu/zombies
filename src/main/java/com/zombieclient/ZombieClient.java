@@ -5,12 +5,14 @@ import java.util.EnumSet;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
+import net.fabricmc.fabric.api.client.rendering.v1.LivingEntityFeatureRendererRegistrationCallback;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.entity.player.AvatarRenderer;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -37,6 +39,9 @@ public class ZombieClient implements ClientModInitializer {
         Config.load();
         Badges.register();
         Extras.register();
+        LivingEntityFeatureRendererRegistrationCallback.EVENT.register((type, renderer, helper, context) -> {
+            if (renderer instanceof AvatarRenderer<?> avatar) helper.register(new HatLayer(avatar));
+        });
         KeyMapping.Category category = KeyMapping.Category.register(
                 Identifier.fromNamespaceAndPath("zombieclient", "main"));
         menuKey = bind("Open Zombie Client", GLFW.GLFW_KEY_Z, category);
@@ -59,6 +64,7 @@ public class ZombieClient implements ClientModInitializer {
 
     private void tick(Minecraft mc) {
         while (menuKey.consumeClick()) mc.setScreen(new MenuScreen());
+        Extras.window(mc);
         if (mc.player == null) return;
 
         while (waypointKey.consumeClick())

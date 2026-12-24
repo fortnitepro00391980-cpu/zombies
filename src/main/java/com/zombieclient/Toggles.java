@@ -11,7 +11,7 @@ import net.minecraft.server.level.ParticleStatus;
 
 /** Applies modules that change vanilla settings, and puts the old value back when turned off. */
 final class Toggles {
-    private final Map<Module, Object> previous = new HashMap<>();
+    private final Map<OptionInstance<?>, Object> previous = new HashMap<>();
     private boolean chunks, hitboxes;
 
     void tick(Minecraft mc) {
@@ -20,6 +20,9 @@ final class Toggles {
         apply(Module.CLOUDS, mc.options.cloudStatus(), CloudStatus.OFF);
         apply(Module.PARTICLES, mc.options.particles(), ParticleStatus.MINIMAL);
         apply(Module.NO_BLUR, mc.options.menuBackgroundBlurriness(), 0);
+        apply(Module.LOW_DETAIL, mc.options.entityShadows(), false);
+        apply(Module.LOW_DETAIL, mc.options.biomeBlendRadius(), 0);
+        apply(Module.LOW_DETAIL, mc.options.ambientOcclusion(), false);
         chunks = debug(mc, Module.CHUNKS, chunks, DebugScreenEntries.CHUNK_BORDERS);
         hitboxes = debug(mc, Module.HITBOXES, hitboxes, DebugScreenEntries.ENTITY_HITBOXES);
     }
@@ -34,10 +37,10 @@ final class Toggles {
     @SuppressWarnings("unchecked")
     private <T> void apply(Module m, OptionInstance<T> option, T value) {
         if (m.enabled) {
-            previous.putIfAbsent(m, option.get());
-            option.set(value);
-        } else if (previous.containsKey(m)) {
-            option.set((T) previous.remove(m));
+            previous.putIfAbsent(option, option.get());
+            if (!value.equals(option.get())) option.set(value);
+        } else if (previous.containsKey(option)) {
+            option.set((T) previous.remove(option));
         }
     }
 }

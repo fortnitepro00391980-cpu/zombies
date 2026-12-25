@@ -1,12 +1,19 @@
 {
   "schemaVersion": 1,
-  "id": "zombieclient",
-  "version": "${version}",
-  "name": "Zombie Client",
-  "description": "A clean HUD and utility client.",
-  "icon": "assets/zombieclient/textures/logo.png",
-  "environment": "*",
-  "entrypoints": { "main": ["com.zombieclient.net.ZombieNet"], "client": ["com.zombieclient.ZombieClient"] },
-  "mixins": [{ "config": "zombieclient.mixins.json", "environment": "client" }],
-  "depends": { "fabricloader": ">=0.18.1", "minecraft": "1.21.11", "java": ">=21", "fabric-api": "*" }
+  "id": "blurclient",
+  "version": "1.0.0",
+  "name": "Blur Client",
+  "description": "A light-purple Fabric client with a Combat ClickGUI.",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "dev.blur.client.BlurClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.1",
+    "minecraft": "1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
 }

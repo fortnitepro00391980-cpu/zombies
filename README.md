@@ -1,22 +1,26 @@
-# Zombie Client for Minecraft 1.21.11 (Fabric)
+# Blur Client — Fabric 1.21.11
 
-This is source code. It has NOT been compiled or tested yet.
+This is a **source project**, not a prebuilt JAR. It targets Minecraft 1.21.11,
+Fabric Loader 0.18.1+, and Java 21.
 
-## Build it free on GitHub (no installs)
-1. Make a new repository on github.com.
-2. Upload everything in this folder (Add file > Upload files, then drag it in).
-3. Check that `.github/workflows/build.yml` got uploaded. Folders starting with a dot are often skipped.
-   If it is missing: Add file > Create new file, type `.github/workflows/build.yml` as the name, paste the contents.
-4. Open the Actions tab, wait for "build", and download the `zombie-client` artifact.
-5. Use the jar WITHOUT "sources" in its name.
+## Build
+1. Install Java 21.
+2. Install Gradle 9.x (or add a Gradle wrapper).
+3. From this folder run `gradle build`.
+4. The mod JAR will be in `build/libs/Blur-Client-1.0.0.jar`.
+5. Put that JAR in your Minecraft `mods` folder with Fabric API installed.
 
-If the build turns red, open it, copy the error lines and send them to Claude.
+Open the GUI with **Right Shift**.
 
-## Install
-Fabric Loader 0.18.1 or newer for 1.21.11, plus Fabric API for 1.21.11. Put both jars in `mods`.
+## Included
+The Combat tab lists all eleven requested module names. The module registry and
+GUI toggles are implemented. `Fast Place` currently clears the vanilla item-use
+cooldown while enabled.
 
-## Keys
-Z menu, C zoom, B save waypoint (Shift+B removes the last), V snap look.
-
-## Colors and see-through
-Open the menu > Customize: "UI color", "Menu background", "See-through".
+## Important implementation status
+The remaining combat automation modules are **not yet implemented** in this
+baseline. Their names and toggles are present, but AutoCrystal, Crystal Aura,
+Auto Hit Crystal, Anchor Macro, Auto Totem, Legit Retotem, Hover Totem,
+Auto Double Hand, Hole ESP, and City ESP do not yet perform their advertised
+game actions/overlays. This project is not represented as a finished,
+fully-working PvP client. It needs additional implementation and in-game testing.
